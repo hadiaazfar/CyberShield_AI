@@ -35,3 +35,5 @@ data/scan_history.json
 venv/
 __pycache__/
 .pytest_cache/
+data/phone_reports.json
+data/scan_history.json
