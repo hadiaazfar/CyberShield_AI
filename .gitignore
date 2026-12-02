@@ -1,0 +1,37 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Python environments
+env/
+ENV/
+
+# Testing and temporary files
+.pytest_cache/
+.mypy_cache/
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor settings
+.vscode/
+.idea/
+
+.mypy_cache/
+Thumbs.db
+
+# Runtime user data
+data/phone_reports.json
+data/scan_history.json
+
+# Python environment
+venv/
+__pycache__/
+.pytest_cache/
