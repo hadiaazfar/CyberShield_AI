@@ -1,206 +1,285 @@
-# CyberShield AI
+# 🛡️ CyberShield AI
 
-## Intelligent Cybersecurity and Threat Detection Platform
+### Intelligent Cybersecurity & Threat Detection Platform
 
-CyberShield AI is an intelligent cybersecurity platform designed to help users identify suspicious messages, analyze potentially malicious URLs, and validate phone numbers using Machine Learning, security analysis, and Generative AI.
+CyberShield AI is an intelligent cybersecurity platform designed to help users identify suspicious messages, analyze potentially malicious URLs, and validate phone numbers using Machine Learning, Natural Language Processing (NLP), security analysis, and Generative AI.
 
-The platform combines multiple security features into an interactive Streamlit dashboard.
+The platform integrates multiple cybersecurity functionalities into an interactive Streamlit dashboard, providing users with accessible threat detection, security insights, and AI-powered assistance.
 
-## Features
+## 🚀 Features
 
 ### 1. SMS Spam Detection
 - Classifies SMS messages as Spam or Ham.
 - Uses Natural Language Processing (NLP).
-- TF-IDF feature extraction.
-- Machine Learning classification.
+- Implements word-level and character-level TF-IDF feature extraction.
+- Applies Machine Learning classification algorithms.
 - Displays predictions and influential text features.
 
 ### 2. URL Threat Analysis
 - Analyzes submitted URLs.
 - Extracts URL and domain information.
-- Checks domain reputation using available threat information.
+- Checks domain reputation using available threat intelligence.
 - Identifies potentially suspicious URLs.
 - Provides security findings and threat verdicts.
 
 ### 3. Phone Number Analysis
 - Validates phone number formats.
 - Identifies country codes and regions.
-- Provides phone number type information where available.
+- Determines phone number types where available.
+- Supports community-based spam reporting.
 
 ### 4. Scan History
 - Maintains records of previous security scans.
-- Allows users to review earlier analysis results.
+- Stores scan information for future reference.
+- Provides access to previous analysis results.
 
-### 5. AI-Powered Security Assistance
+### 5. AI-Powered Security Assistant
 - Integrates Generative AI through the Groq API.
-- Provides additional explanations and security guidance.
+- Provides explanations of cybersecurity threats.
+- Helps users understand common SMS scams and suspicious activities.
+- Offers additional security awareness and guidance.
 
-### 6. Security Dashboard
-- Interactive Streamlit interface.
-- Organized security analysis modules.
-- Displays detection results and analytics.
+### 6. Interactive Security Dashboard
+- Built using Streamlit.
+- Provides an organized interface for all security modules.
+- Displays threat detection results and analytics.
+- Integrates multiple cybersecurity tools into one platform.
 
-## Machine Learning Methodology
+---
 
-The SMS detection module uses:
+## 🧠 Machine Learning Methodology
 
-- Natural Language Processing.
-- Word-level and character-level TF-IDF.
+The SMS spam detection module uses Natural Language Processing and supervised Machine Learning.
+
+**Feature Extraction**
+- Word-level TF-IDF.
+- Character-level TF-IDF.
+
+**Machine Learning Algorithms**
 - Logistic Regression.
 - Multinomial Naive Bayes.
 - Linear Support Vector Machine (SVM).
 
-The training pipeline uses stratified training, validation, and testing datasets.
+**Model Selection Strategy**
 
-The final model is selected using validation macro-F1 rather than test-set performance.
+The dataset is divided into stratified training, validation, and testing sets.
 
-## Technologies Used
+Multiple models are trained and evaluated using validation Macro-F1 scores. The best-performing model is selected using validation results, while the held-out test set is used for final evaluation.
+
+This approach helps prevent model selection based on test-set performance.
+
+---
+
+## 📊 Model Evaluation
+
+The final SMS spam detection model was evaluated using previously unseen test messages.
+
+### Final Test Performance
+
+| Evaluation Metric | Score |
+|---|---:|
+| Accuracy | 98.97% |
+| Spam Precision | 97.85% |
+| Spam Recall | 93.81% |
+| Spam F1-Score | 95.79% |
+| Macro-F1 Score | 97.60% |
+
+### Confusion Matrix
+
+| Actual / Predicted | Ham | Spam |
+|---|---:|---:|
+| Actual Ham | 676 | 2 |
+| Actual Spam | 6 | 91 |
+
+**Total test samples:** 775
+
+These results demonstrate strong performance on the selected dataset. Performance on real-world and evolving scam messages may differ.
+
+---
+
+## 🛠️ Technologies Used
 
 | Category | Technologies |
 |---|---|
 | Programming Language | Python |
 | Dashboard | Streamlit |
 | Machine Learning | Scikit-learn |
-| NLP | TF-IDF |
+| Natural Language Processing | TF-IDF |
 | Data Processing | Pandas, NumPy |
 | Model Storage | Joblib |
 | Visualization | Matplotlib |
 | Phone Validation | Phonenumbers |
 | Generative AI | Groq API |
 | URL Analysis | Requests |
+| Testing | Pytest |
 
-## Project Structure
+---
+
+## 📁 Project Structure
 
 ```text
 CyberShield_AI/
-|
-|-- app.py
-|-- train.py
-|-- url_scanner.py
-|-- phone_checker.py
-|-- scan_history.py
-|-- requirements.txt
-|-- README.md
-|-- .gitignore
-|
-|-- dataset/
-|-- models/
-|-- results/
-|-- data/
-|-- .streamlit/
+│
+├── app.py
+├── app_backup.py
+├── train.py
+├── url_scanner.py
+├── phone_checker.py
+├── scan_history.py
+│
+├── test_groq.py
+├── test_claude.py
+├── test_phone_checker.py
+├── test_scan_history.py
+├── test_url_scanner.py
+│
+├── requirements.txt
+├── README.md
+├── .gitignore
+│
+├── dataset/
+│   └── spam.csv
+│
+├── models/
+│   ├── cybershield_model.joblib
+│   └── cybershield_model_backup.joblib
+│
+├── results/
+│   ├── confusion_matrix.png
+│   ├── test_predictions.csv
+│   └── README.txt
+│
+├── data/
+│   └── openphish_feed.txt
+│
+└── .streamlit/
+    ├── config.toml
+    └── secrets.toml (locally configured, not committed)
 ```
 
-## Installation and Setup
+---
 
-### 1. Create a Virtual Environment
+## ⚙️ Installation and Setup
 
-```powershell
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/hadiaazfar/CyberShield_AI.git
+```
+
+### 2. Navigate to the Project Directory
+
+```bash
+cd CyberShield_AI
+```
+
+### 3. Create a Virtual Environment
+
+```bash
 python -m venv venv
 ```
 
-### 2. Activate the Environment
+### 4. Activate the Environment
+
+For Windows PowerShell:
 
 ```powershell
 .\venv\Scripts\Activate.ps1
 ```
 
-### 3. Install Dependencies
+### 5. Install Dependencies
 
-```powershell
+```bash
 python -m pip install -r requirements.txt
 ```
 
-### 4. Configure the API Key
+### 6. Configure the Groq API Key
 
-Create `.streamlit/secrets.toml`:
+Create a file named `.streamlit/secrets.toml` and add:
 
 ```toml
 GROQ_API_KEY = "your_groq_api_key"
 ```
 
-Never upload your actual API key to GitHub.
+Replace the placeholder with your own API key.
 
-### 5. Run the Application
+**Important:** Never upload your actual API credentials or secrets.toml file to GitHub.
 
-```powershell
+### 7. Run the Application
+
+```bash
 python -m streamlit run app.py
 ```
 
-### 6. Train the Machine Learning Model
+The Streamlit dashboard will open in your browser.
 
-If you need to retrain the SMS detection model:
+### 8. Train the Machine Learning Model (Optional)
 
-```powershell
+To retrain the SMS spam detection model:
+
+```bash
 python train.py
 ```
 
-Ensure the required SMS dataset is available in the expected dataset location before training.
-
-## Model Evaluation
-
-The SMS detection model is evaluated using:
-
-- Accuracy
-- Spam Precision
-- Spam Recall
-- Spam F1-Score
-- Macro-F1 Score
-- Confusion Matrix
-
-Evaluation results are saved in the results directory.
-
-## Limitations
-
-- Detection performance depends on training dataset quality.
-- New and sophisticated scams may not always be detected.
-- URL reputation checks depend on available external threat information.
-- Phone number validity does not establish whether a number is trustworthy.
-- Generative AI explanations may occasionally be inaccurate.
-
-CyberShield AI is an educational cybersecurity prototype and is not a replacement for professional security tools.
-
-## Future Enhancements
-
-- Improved detection of modern phishing and scam messages.
-- Support for additional languages.
-- Advanced URL threat intelligence.
-- Enhanced security analytics.
-- More comprehensive AI-powered security recommendations.
-
-## Project Purpose
-
-CyberShield AI demonstrates the practical integration of Machine Learning, Natural Language Processing, Generative AI, and cybersecurity techniques into a unified interactive application.
+Ensure the required dataset is available before training.
 
 ---
 
-**CyberShield AI - Making Digital Communication Safer.**
-## Model Evaluation
+## 🧪 Testing
 
-CyberShield AI evaluates multiple machine learning algorithms for SMS spam detection:
+CyberShield AI includes automated unit tests using Pytest.
 
-- Logistic Regression
-- Multinomial Naive Bayes
-- Linear Support Vector Machine (SVM)
+Run the complete test suite:
 
-The final model is selected using validation Macro F1-score.
+```bash
+python -m pytest -v
+```
 
-### Final Test Performance
+### Test Results
 
-| Metric | Score |
+**19 automated tests passed successfully.**
+
+| Test Module | Tests Passed |
 |---|---:|
-| Accuracy | 98.97% |
-| Spam Precision | 97.85% |
-| Spam Recall | 93.81% |
-| Spam F1-score | 95.79% |
-| Macro F1-score | 97.60% |
+| Phone Checker | 12 |
+| Scan History | 3 |
+| URL Scanner | 4 |
+| **Total** | **19/19** |
 
-### Confusion Matrix
+The tests cover phone number validation, spam reporting, scan history management, URL normalization, and URL scanning functionality.
 
-| | Predicted Ham | Predicted Spam |
-|---|---:|---:|
-| Actual Ham | 676 | 2 |
-| Actual Spam | 6 | 91 |
+---
 
-The model was evaluated on 775 previously unseen test messages.
+## ⚠️ Limitations
 
-These results demonstrate strong performance on the selected dataset. Actual performance on new and evolving scams may differ.
+- Detection performance depends on the quality and coverage of the training dataset.
+- New and sophisticated scams may not always be detected.
+- URL reputation checks depend on available external threat intelligence.
+- Phone number validity does not guarantee that a number is trustworthy.
+- Generative AI responses may occasionally contain inaccurate information.
+- External API functionality depends on internet connectivity and API availability.
+
+CyberShield AI is an educational cybersecurity prototype and is not intended to replace professional cybersecurity solutions.
+
+---
+
+## 🔮 Future Enhancements
+
+- Improved detection of modern phishing and scam messages.
+- Support for additional languages.
+- Advanced URL threat intelligence integration.
+- Enhanced security analytics and reporting.
+- More comprehensive AI-powered security recommendations.
+- Expanded cybersecurity datasets and detection capabilities.
+
+---
+
+## 🎯 Project Purpose
+
+CyberShield AI demonstrates the practical integration of Machine Learning, Natural Language Processing, Generative AI, and cybersecurity techniques into a unified interactive platform.
+
+Its purpose is to make basic cybersecurity analysis more accessible while helping users recognize potential digital threats.
+
+---
+
+**CyberShield AI — Making Digital Communication Safer.**
